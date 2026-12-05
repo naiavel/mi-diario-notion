@@ -1,162 +1,111 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6e8e8" />
-  <title>Mis pequeños días — Diario para Notion</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eeef">
+  <title>Mis pequeños días — Portada para Notion</title>
   <style>
-    :root{font-family: ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:#654e55;--back:#f9f4f3;--cover1:#ecc6cf;--cover2:#d99caa;--accent:#a75c75;--ink:#654e55;--line:#ead9d7;--paper:#fffdfa;--soft:#f7e6e9;--shadow:rgba(127,81,92,.14)}
+    :root{--pale:#f9f2f2;--c1:#eac8d0;--c2:#cd92a3;--accent:#92586d;--dark:#785365;--white:#fff9f8;font-family:Georgia,'Times New Roman',serif}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(circle at 5% 12%,#f0d7dc 0 2px,transparent 3px),radial-gradient(circle at 91% 87%,#edcbce 0 2px,transparent 3px),var(--back);background-size:140px 160px,210px 200px,auto;padding:22px}
-    button,input,textarea,select{font:inherit}
-    button{cursor:pointer}
-    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .widget{max-width:970px;margin:0 auto}
-    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
-    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-    .topright{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .mini{font-size:12px;color:#987f86}
-    .btn{border:1px solid #e8cfd5;background:#fff9fa;color:var(--ink);border-radius:11px;padding:8px 11px;font-size:12px;transition:transform .15s,background .15s}
-    .btn:hover{background:#fff;transform:translateY(-1px)}
-    .btn.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}
-    .book{display:grid;grid-template-columns: minmax(270px,.85fr) minmax(350px,1.15fr);gap:0;box-shadow:0 12px 22px var(--shadow),0 25px 48px rgba(89,61,72,.08);border-radius:18px;overflow:hidden;border:1px solid #e9d8db;min-height:590px}
-    .cover{position:relative;overflow:hidden;background:linear-gradient(145deg,var(--cover1),var(--cover2));padding:32px 28px;color:#fff9f9;border-right:9px solid rgba(135,66,87,.12)}
-    .cover:after{content:'';position:absolute;inset:12px;border:1px solid rgba(255,255,255,.62);border-radius:13px;pointer-events:none}
-    .cover:before{content:'';position:absolute;inset:20px;border:1px dashed rgba(255,255,255,.3);border-radius:11px;pointer-events:none}
-    .spine{position:absolute;right:2px;top:0;bottom:0;width:5px;background:linear-gradient(90deg,rgba(115,66,84,.18),rgba(255,255,255,.17),transparent)}
-    .cover-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%}
-    .cover-head{margin-top:27px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fffaf8}
-    .cover-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4.6vw,51px);font-style:italic;line-height:1.04;font-weight:400;margin:17px 0 12px;max-width:275px;overflow-wrap:anywhere;text-shadow:0 2px 6px rgba(105,65,84,.07)}
-    .flower{font-size:65px;line-height:1;margin:8px 0 16px;filter:drop-shadow(0 4px 3px rgba(99,55,80,.11))}
-    .quote{font-family:Georgia,serif;font-style:italic;font-size:14px;max-width:245px;line-height:1.8;opacity:.94}
-    .calendar-wrap{margin-top:auto;margin-bottom:9px;width:100%;max-width:280px;background:rgba(255,255,255,.23);border-radius:13px;padding:12px 13px 10px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
-    .cal-title{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:7px;font-weight:600}
-    .cal-arrow{background:transparent;color:#fff;border:0;padding:1px 5px;font-weight:700}
-    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-    .calendar .weekday{font-size:10px;font-weight:700;opacity:.8;padding:3px 0}
-    .calendar button{border:0;background:transparent;color:white;font-size:11px;aspect-ratio:1;border-radius:50%;padding:0;position:relative}
-    .calendar button:hover{background:rgba(255,255,255,.24)}
-    .calendar button.selected{background:#fff;color:var(--accent);font-weight:800}
-    .calendar button.has-entry:not(.selected):after{content:'';width:3px;height:3px;border-radius:50%;background:#fff;position:absolute;left:calc(50% - 1.5px);bottom:1px}
-    .calendar .empty{min-height:22px}
-    .cover-foot{font-size:11px;opacity:.9;letter-spacing:.11em;margin-top:8px}
-    .page{background:var(--paper);padding:27px 35px 25px;position:relative}
-    .page:before{content:'';position:absolute;top:0;bottom:0;left:0;width:13px;background:linear-gradient(90deg,#d9bdc2,rgba(255,255,255,0));opacity:.4;pointer-events:none}
-    .page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .day-label{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;font-weight:750}
-    .day-title{font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:29px;color:var(--ink);margin:7px 0 4px}
-    .nav{display:flex;gap:6px;align-items:center}
-    .nav button{width:29px;height:29px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--accent)}
-    .date-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap;padding-bottom:13px;border-bottom:1px solid var(--line)}
-    .date-row input{border:1px solid var(--line);padding:7px 9px;border-radius:8px;background:#fff;color:var(--ink);font-size:12px}
-    .status{font-size:11px;color:#a2878b;min-height:18px;text-align:right}
-    .section-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:20px 0 10px}
-    .moods{display:flex;gap:7px;flex-wrap:wrap}
-    .mood{display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 10px;color:var(--ink);font-size:12px}
-    .mood.selected{background:var(--soft);border-color:#d6a5b1;box-shadow:0 0 0 1px #e6b9c3 inset}
-    label.field{display:block;color:#9e7b87;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:17px 0 7px}
-    .title-input{width:100%;border:0;border-bottom:1px solid var(--line);font-size:18px;font-family:Georgia,serif;background:transparent;padding:4px 0 8px;color:var(--ink);border-radius:0}
-    .body-input{width:100%;min-height:155px;border:0;resize:vertical;line-height:28px;font-size:14px;color:var(--ink);background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,var(--line) 28px);padding:0 3px 7px;outline-offset:0}
-    .grateful{width:100%;padding:9px 12px;background:#fffaf7;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px}
-    .bottom{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:17px;flex-wrap:wrap}
-    .bottom .left{display:flex;align-items:center;gap:7px}
-    .settings-overlay{display:none;position:fixed;inset:0;background:rgba(63,40,52,.35);z-index:30;align-items:center;justify-content:center;padding:20px}
-    .settings-overlay.open{display:flex}
-    .modal{background:#fffdfa;border-radius:17px;box-shadow:0 20px 70px #462e3b44;max-width:400px;width:100%;padding:23px}
-    .modal h2{margin:2px 0 12px;font:italic 26px Georgia,serif}
-    .modal input,.modal select{width:100%;padding:10px;margin:7px 0 15px;border-radius:10px;border:1px solid #e2cbd0;background:#fff;color:#55464c}
-    .modal p{font-size:12px;line-height:1.6;color:#957d84}
-    .small{font-size:11px;color:#a68c94}
-    .hidden{display:none!important}
-    @media(max-width:730px){body{padding:10px}.book{grid-template-columns:1fr}.cover{min-height:380px;border-right:0;border-bottom:8px solid rgba(135,66,87,.12)}.cover-head{margin-top:5px}.cover-title{font-size:39px}.flower{font-size:39px;margin:4px}.quote{font-size:12px}.calendar-wrap{margin-top:13px;margin-bottom:4px}.page{padding:22px}.page:before{display:none}}
+    body{margin:0;min-height:100vh;background:transparent;color:var(--dark);padding:12px;display:grid;place-items:center}
+    .widget{width:100%;max-width:480px;margin:auto}
+    .outer{position:relative;margin:0 auto;width:min(100%,390px);max-width:390px;filter:drop-shadow(0 14px 14px rgba(106,63,76,.13))}
+    .book{display:block;position:relative;text-decoration:none;isolation:isolate;min-height:465px;overflow:hidden;border-radius:12px 19px 19px 12px;color:var(--white);cursor:pointer;padding:35px 36px;background:linear-gradient(125deg,#a56779 0 7%,var(--c2) 9%,var(--c1) 68%,#f0d7dc 100%);box-shadow:inset -12px 0 17px rgba(255,255,255,.26),inset 10px 0 18px rgba(94,57,79,.14),4px 5px 0 #fdf2ed,8px 8px 0 #e9cdd0,0 11px 16px rgba(123,75,91,.16);transition:transform .23s ease,filter .23s ease}
+    .book:hover{transform:translateY(-4px) rotate(-.45deg);filter:brightness(1.035)}
+    .book:focus-visible,.gear:focus-visible,.action:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .edge{position:absolute;inset:13px;border:1px solid rgba(255,255,255,.76);border-radius:8px 13px 13px 8px;pointer-events:none}
+    .edge:before{content:'';position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.50);border-radius:5px 9px 9px 5px}
+    .spine{position:absolute;inset:0 auto 0 18px;width:7px;background:linear-gradient(to right,#a9677d7a,#fff8,transparent);border-right:1px solid #fff5}
+    .head{margin:26px 0 11px;text-align:center;text-transform:uppercase;letter-spacing:.28em;font:600 10px ui-sans-serif,system-ui,sans-serif}
+    h1{font-size:clamp(38px,10vw,51px);font-weight:400;font-style:italic;line-height:1.04;letter-spacing:-.055em;text-align:center;margin:15px 0 17px;text-shadow:0 2px 6px #ad80994f}
+    .flower{display:grid;place-items:center;height:142px;position:relative}
+    .flower svg{width:142px;height:142px;filter:drop-shadow(1px 5px 2px #a5747d2a)}
+    .quote{text-align:center;font-style:italic;font-size:15px;line-height:1.6;max-width:240px;margin:10px auto 23px}
+    .click{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px auto 0;border:1px solid #fff9;border-radius:100px;padding:12px 16px;max-width:215px;background:#fff2;font:600 12px ui-sans-serif,system-ui,sans-serif;letter-spacing:.05em;backdrop-filter:blur(4px)}
+    .foot{margin:19px 0 5px;text-align:center;font:600 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.21em;opacity:.9}
+    .spark{position:absolute;font-size:17px;color:#fffbf6c4;pointer-events:none}
+    .spark.a{left:58px;top:147px}.spark.b{right:60px;top:190px}.spark.c{left:70px;bottom:115px}
+    .settings{margin:21px auto 0;text-align:center;display:flex;gap:9px;justify-content:center;align-items:center;font:12px ui-sans-serif,system-ui,sans-serif;color:#997989}
+    button{font:inherit;cursor:pointer}
+    .gear{border:1px solid #ecd8dd;background:#fff9fa;border-radius:99px;color:#89616f;padding:7px 12px;font-size:12px}
+    .gear:hover{background:#fff}
+    .instructions{font-size:12px;color:#997989;margin-top:12px;line-height:1.5;text-align:center}
+    .backdrop{position:fixed;inset:0;background:#3120298c;z-index:10;display:none;align-items:center;justify-content:center;padding:15px;font-family:ui-sans-serif,system-ui,sans-serif}
+    .backdrop.open{display:flex}
+    .modal{width:min(100%,500px);background:#fffdfa;border-radius:20px;padding:24px;box-shadow:0 25px 65px #29162150;color:#5e4850}
+    .modal h2{font:italic 28px Georgia,serif;margin:0 0 8px}.modal p,.modal label,.modal small{font-size:13px;line-height:1.55}.modal label{display:block;margin:15px 0 6px;font-weight:650}
+    .modal input,.modal select{width:100%;padding:11px 13px;border-radius:9px;border:1px solid #ddc4cc;background:#fff;color:#5e4850;font:14px ui-sans-serif,system-ui,sans-serif}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.action{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;font-size:13px}.action.secondary{background:#f6e5e9;color:#7a5264}
+    .message{margin-top:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+    .hide{display:none!important}
+    @media(max-width:450px){body{padding:5px}.book{min-height:420px;padding:24px 23px}.head{margin-top:21px}h1{font-size:39px}.flower{height:128px}.flower svg{height:124px;width:124px}.quote{font-size:13px;margin:10px auto 20px}.modal{padding:18px}}
+    @media(prefers-reduced-motion:reduce){.book{transition:none}}
   </style>
 </head>
 <body>
-<main class="widget">
-  <div class="topbar">
-    <div><div class="eyebrow">✿ un rinconcito para ti</div><div class="mini">Diario personal · edición hecha con cariño</div></div>
-    <div class="topright"><button id="settingsBtn" class="btn" type="button">♡ Personalizar</button><button id="exportBtn" class="btn" type="button">↓ Copia de seguridad</button><button id="importBtn" class="btn" type="button">↑ Restaurar</button><input id="importInput" class="hidden" type="file" accept="application/json,.json" aria-label="Elegir copia de seguridad"/></div>
-  </div>
-  <section class="book" aria-label="Diario interactivo">
-    <aside class="cover">
-      <div class="spine"></div>
-      <div class="cover-content">
-        <div class="cover-head">my little corner ✧</div>
-        <h1 class="cover-title" id="coverTitle">mis pequeños<br/>días</h1>
-        <div class="flower" aria-hidden="true">🌷</div>
-        <div class="quote">«Los días normales también merecen ser recordados.»</div>
-        <div class="calendar-wrap">
-          <div class="cal-title"><button class="cal-arrow" id="calPrev" type="button" title="Mes anterior">‹</button><span id="calMonth"></span><button class="cal-arrow" id="calNext" type="button" title="Mes siguiente">›</button></div>
-          <div class="calendar" id="calendar"></div>
+  <main class="widget" aria-label="Portada del diario personal">
+    <div class="outer">
+      <a class="book" id="bookLink" href="#configurar" aria-label="Abrir mi diario en Notion">
+        <span class="edge"></span><span class="spine"></span>
+        <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span>
+        <div class="head" id="subtitle">a little space for memories</div>
+        <h1 id="diaryTitle">mis pequeños<br>días</h1>
+        <div class="flower" aria-hidden="true">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img"><g fill="#fce9eb" stroke="#eab6c1" stroke-width="2"><ellipse cx="80" cy="42" rx="19" ry="34"/><ellipse cx="80" cy="118" rx="19" ry="34"/><ellipse cx="42" cy="80" rx="34" ry="19"/><ellipse cx="118" cy="80" rx="34" ry="19"/><ellipse cx="53" cy="53" rx="19" ry="28" transform="rotate(-45 53 53)"/><ellipse cx="107" cy="107" rx="19" ry="28" transform="rotate(-45 107 107)"/><ellipse cx="107" cy="53" rx="19" ry="28" transform="rotate(45 107 53)"/><ellipse cx="53" cy="107" rx="19" ry="28" transform="rotate(45 53 107)"/></g><circle cx="80" cy="80" r="24" fill="#ebbe71" stroke="#e6a862" stroke-width="2"/><circle cx="72" cy="77" r="2.4" fill="#876160"/><circle cx="88" cy="77" r="2.4" fill="#876160"/><path d="M73 87q7 8 14 0" fill="none" stroke="#876160" stroke-width="2.3" stroke-linecap="round"/></svg>
         </div>
-        <div class="cover-foot" id="countText">0 RECUERDOS GUARDADOS ♡</div>
-      </div>
-    </aside>
-    <section class="page">
-      <div class="page-header"><div><div class="day-label">dear diary ♡</div><h2 class="day-title" id="prettyDate">un día especial</h2></div><div class="nav"><button type="button" id="prevDay" title="Día anterior">‹</button><button type="button" id="todayBtn" title="Ir a hoy">⌂</button><button type="button" id="nextDay" title="Día siguiente">›</button></div></div>
-      <div class="date-row"><input type="date" id="dateInput" aria-label="Fecha de la entrada"/><span class="status" id="status" aria-live="polite">Elige un día para escribir ✦</span></div>
-      <div class="section-label">¿Cómo te has sentido hoy?</div>
-      <div class="moods" id="moods" role="group" aria-label="Estado de ánimo">
-        <button type="button" class="mood" data-mood="feliz">🌷 feliz</button>
-        <button type="button" class="mood" data-mood="tranqui">☁️ en calma</button>
-        <button type="button" class="mood" data-mood="ilusion">✨ ilusionada</button>
-        <button type="button" class="mood" data-mood="cansada">🌙 cansada</button>
-        <button type="button" class="mood" data-mood="triste">🌧️ bajita</button>
-      </div>
-      <label class="field" for="titleInput">Título del día</label>
-      <input id="titleInput" class="title-input" type="text" placeholder="Un día para recordar..." maxlength="120"/>
-      <label class="field" for="bodyInput">Hoy quiero contar...</label>
-      <textarea id="bodyInput" class="body-input" placeholder="Hoy ha sido un día..." spellcheck="true"></textarea>
-      <label class="field" for="gratefulInput">Una cosita bonita del día ♡</label>
-      <input id="gratefulInput" class="grateful" type="text" placeholder="Algo pequeño que me ha hecho sonreír..." maxlength="260"/>
-      <div class="bottom"><div class="left"><button id="saveBtn" type="button" class="btn primary">Guardar entrada ♡</button><button id="deleteBtn" type="button" class="btn">Borrar día</button></div><span class="small">Guardado en este navegador</span></div>
-    </section>
-  </section>
-  <p class="small" style="text-align:center;margin:14px 0 0">✿ Diario original para uso personal. Haz copias de seguridad; no hay sincronización entre dispositivos.</p>
-</main>
-<div class="settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Personalizar diario">
-  <div class="modal"><h2>Tu pequeño diario ♡</h2><label class="field" for="customTitle">Nombre de la portada</label><input id="customTitle" maxlength="60" value="mis pequeños días"/><label class="field" for="customTheme">Color de la portada</label><select id="customTheme"><option value="rose">Rosa empolvado 🌷</option><option value="lavender">Lavanda suave 🪻</option><option value="sage">Verde salvia 🍵</option><option value="blue">Azul cielo ☁️</option><option value="peach">Melocotón 🍑</option></select><p>Los cambios estéticos se guardan en este navegador. Exporta una copia para conservar tus recuerdos.</p><div style="display:flex;justify-content:end;gap:8px"><button class="btn" type="button" id="closeSettings">Cerrar</button><button class="btn primary" type="button" id="applySettings">Aplicar ♡</button></div></div>
-</div>
-<script>
-  'use strict';
-  const STORE_KEY='mi_diario_notion_v1';
-  const palettes={rose:['#ecc6cf','#d99caa','#a75c75','#f7e6e9'],lavender:['#ddd0ec','#afa1cf','#7964a2','#eee9f8'],sage:['#d4e4d7','#9dbda8','#557e67','#e5f0e7'],blue:['#d7e8f4','#a2c6e5','#5b89a9','#e6f2fa'],peach:['#f5d9c9','#eebba5','#a87560','#fff0e7']};
-  const $=id=>document.getElementById(id);
-  const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-  const dateFromISO=iso=>new Date(iso+'T12:00:00');
-  const toISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  function readStore(){try{const p=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(p&&typeof p==='object'&&typeof p.entries==='object'&&p.entries!==null)return {settings:{title:String(p.settings?.title||'mis pequeños días'),theme:palettes[p.settings?.theme]?p.settings.theme:'rose'},entries:p.entries}}catch(e){}return {settings:{title:'mis pequeños días',theme:'rose'},entries:{}}}
-  let store=readStore(),selected=todayISO(),calendarMonth=dateFromISO(selected).getMonth(),calendarYear=dateFromISO(selected).getFullYear(),mood='';
-  function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(store));$('status').textContent='Guardado ♡';return true}catch(e){$('status').textContent='No se ha podido guardar. Exporta una copia.';return false}}
-  function hasContent(x){return Boolean(x&&(String(x.title||'').trim()||String(x.body||'').trim()||String(x.grateful||'').trim()||x.mood))}
-  function applyTheme(){let p=palettes[store.settings.theme]||palettes.rose;for(const [i,n] of ['--cover1','--cover2','--accent','--soft'].entries())document.documentElement.style.setProperty(n,p[i]);$('coverTitle').textContent=store.settings.title;}
-  function refreshCounts(){let n=Object.values(store.entries).filter(hasContent).length;$('countText').textContent=`${n} ${n===1?'RECUERDO GUARDADO':'RECUERDOS GUARDADOS'} ♡`}
-  function renderCalendar(){const root=$('calendar');root.innerHTML='';const format=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'});$('calMonth').textContent=format.format(new Date(calendarYear,calendarMonth,1));['L','M','X','J','V','S','D'].forEach(w=>{const span=document.createElement('span');span.className='weekday';span.textContent=w;root.appendChild(span)});let offset=(new Date(calendarYear,calendarMonth,1).getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='empty';root.appendChild(blank)}const days=new Date(calendarYear,calendarMonth+1,0).getDate();for(let n=1;n<=days;n++){const date=toISO(new Date(calendarYear,calendarMonth,n));const b=document.createElement('button');b.type='button';b.textContent=n;b.title=date;b.setAttribute('aria-label','Abrir '+date);if(date===selected)b.classList.add('selected');if(hasContent(store.entries[date]))b.classList.add('has-entry');b.addEventListener('click',()=>goTo(date));root.appendChild(b)}}
-  function prettyDate(date){const d=dateFromISO(date);let s=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d);return s.charAt(0).toUpperCase()+s.slice(1)}
-  function loadDay(){const entry=store.entries[selected]||{};$('dateInput').value=selected;$('prettyDate').textContent=prettyDate(selected);$('titleInput').value=String(entry.title||'');$('bodyInput').value=String(entry.body||'');$('gratefulInput').value=String(entry.grateful||'');mood=entry.mood||'';document.querySelectorAll('.mood').forEach(b=>{const on=b.dataset.mood===mood;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))});$('status').textContent=hasContent(entry)?'Recuerdo recuperado ♡':'Un día nuevo para escribir ✦';calendarYear=dateFromISO(selected).getFullYear();calendarMonth=dateFromISO(selected).getMonth();renderCalendar();refreshCounts()}
-  function saveDay(){const entry={title:$('titleInput').value,body:$('bodyInput').value,grateful:$('gratefulInput').value,mood};if(hasContent(entry))store.entries[selected]=entry;else delete store.entries[selected];persist();refreshCounts();renderCalendar()}
-  let debounce;function scheduleSave(){clearTimeout(debounce);$('status').textContent='Guardando...';debounce=setTimeout(saveDay,350)}
-  function flush(){if(debounce){clearTimeout(debounce);debounce=null;saveDay()}}
-  function goTo(iso){if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return;flush();selected=iso;loadDay()}
-  document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{mood=mood===b.dataset.mood?'':b.dataset.mood;document.querySelectorAll('.mood').forEach(item=>{const on=item.dataset.mood===mood;item.classList.toggle('selected',on);item.setAttribute('aria-pressed',String(on))});scheduleSave()}));
-  ['titleInput','bodyInput','gratefulInput'].forEach(id=>$(id).addEventListener('input',scheduleSave));
-  $('dateInput').addEventListener('change',e=>e.target.value&&goTo(e.target.value));
-  $('todayBtn').addEventListener('click',()=>goTo(todayISO()));
-  function jump(days){const d=dateFromISO(selected);d.setDate(d.getDate()+days);goTo(toISO(d))}
-  $('prevDay').addEventListener('click',()=>jump(-1));$('nextDay').addEventListener('click',()=>jump(1));
-  function monthJump(n){const d=new Date(calendarYear,calendarMonth+n,1);calendarYear=d.getFullYear();calendarMonth=d.getMonth();renderCalendar()}
-  $('calPrev').addEventListener('click',()=>monthJump(-1));$('calNext').addEventListener('click',()=>monthJump(1));
-  $('saveBtn').addEventListener('click',()=>{flush();saveDay()});
-  $('deleteBtn').addEventListener('click',()=>{if(!hasContent(store.entries[selected]))return;if(confirm('¿Borrar la entrada de este día? Esta acción no se puede deshacer.')){delete store.entries[selected];persist();loadDay()}});
-  const overlay=$('settingsOverlay');$('settingsBtn').addEventListener('click',()=>{flush();$('customTitle').value=store.settings.title;$('customTheme').value=store.settings.theme;overlay.classList.add('open')});
-  function closeModal(){overlay.classList.remove('open')} $('closeSettings').addEventListener('click',closeModal);overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  $('applySettings').addEventListener('click',()=>{store.settings.title=$('customTitle').value.trim()||'mis pequeños días';store.settings.theme=$('customTheme').value;persist();applyTheme();closeModal()});
-  $('exportBtn').addEventListener('click',()=>{flush();const payload={app:'mi-diario-nocion',version:1,exportedAt:new Date().toISOString(),settings:store.settings,entries:store.entries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='mi-diario-copia-'+todayISO()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)});
-  $('importBtn').addEventListener('click',()=>$('importInput').click());
-  $('importInput').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const p=JSON.parse(await file.text());if(!p||typeof p.entries!=='object'||!p.entries||Array.isArray(p.entries))throw new Error('formato');if(!confirm('¿Restaurar esta copia? Sustituirá las entradas guardadas en este navegador.'))return;store={settings:{title:String(p.settings?.title||'mis pequeños días').slice(0,60),theme:palettes[p.settings?.theme]?p.settings.theme:'rose'},entries:{}};for(const [key,val] of Object.entries(p.entries)){if(/^\d{4}-\d{2}-\d{2}$/.test(key)&&val&&typeof val==='object')store.entries[key]={title:String(val.title||'').slice(0,120),body:String(val.body||'').slice(0,200000),grateful:String(val.grateful||'').slice(0,260),mood:String(val.mood||'').slice(0,30)}}persist();applyTheme();loadDay();alert('Copia restaurada correctamente.')}catch(err){alert('Este archivo no parece una copia válida del diario.')}finally{e.target.value=''}});
-  window.addEventListener('beforeunload',flush);
-  applyTheme();loadDay();
-</script>
+        <p class="quote" id="quote">«Los días normales también merecen ser recordados.»</p>
+        <div class="click">♡ &nbsp; abrir mi diario &nbsp; ↗</div>
+        <div class="foot">my personal journal · ✿</div>
+      </a>
+    </div>
+    <div class="settings"><span id="status">Configura el enlace a tu página de Notion</span><button class="gear" id="settingsBtn" type="button">⚙ Configurar</button></div>
+    <div class="instructions">Tu diario se escribe y se guarda en Notion, no en esta portada.</div>
+  </main>
+  <div class="backdrop" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Tu diario en Notion ♡</h2>
+      <p>Pega el enlace de tu página privada «Mi diario». Esta portada la abrirá al hacer clic, en una nueva pestaña de Notion.</p>
+      <label for="destination">Enlace de la página de Notion</label>
+      <input id="destination" type="url" placeholder="https://www.notion.so/..." autocomplete="off" spellcheck="false">
+      <label for="name">Nombre en la portada</label>
+      <input id="name" type="text" placeholder="mis pequeños días" maxlength="42">
+      <label for="theme">Colores de la portada</label>
+      <select id="theme"><option value="rose">Rosa empolvado 🌷</option><option value="lavender">Lavanda 🪻</option><option value="sage">Verde salvia 🍵</option><option value="blue">Azul cielo ☁️</option><option value="peach">Melocotón 🍑</option></select>
+      <div class="row"><button id="copyBtn" class="action" type="button">Generar y copiar enlace</button><button id="closeBtn" class="action secondary" type="button">Cerrar</button></div>
+      <div class="message" id="feedback" aria-live="polite"></div>
+      <small>Después, sustituye en Notion la URL de tu bloque incrustado por el nuevo enlace generado. No hace falta volver a subir el archivo a GitHub.</small>
+    </div>
+  </div>
+  <script>
+    'use strict';
+    const $=id=>document.getElementById(id);
+    const colors={rose:['#eac8d0','#cd92a3','#92586d'],lavender:['#dcd0ed','#a69aca','#745c9b'],sage:['#d2e4d7','#9ebda8','#557f68'],blue:['#d7e9f4','#9fc6e5','#5f8cae'],peach:['#f5d9c9','#ecb69d','#aa755e']};
+    function validNotion(raw){try{const u=new URL(String(raw).trim());const h=u.hostname.toLowerCase();return u.protocol==='https:'&&(h==='notion.so'||h==='www.notion.so'||h==='notion.com'||h==='www.notion.com'||h==='notion.site'||h.endsWith('.notion.site'))?u.href:''}catch(e){return ''}}
+    const qs=new URLSearchParams(location.search);
+    const destination=validNotion(qs.get('diario')||'');
+    const title=(qs.get('titulo')||'mis pequeños días').trim().slice(0,42)||'mis pequeños días';
+    const theme=colors[qs.get('color')]?qs.get('color'):'rose';
+    function applyColors(name){let p=colors[name]||colors.rose;document.documentElement.style.setProperty('--c1',p[0]);document.documentElement.style.setProperty('--c2',p[1]);document.documentElement.style.setProperty('--accent',p[2])}
+    applyColors(theme);
+    $('diaryTitle').textContent=title;
+    if(destination){$('bookLink').href=destination;$('bookLink').target='_blank';$('bookLink').rel='noopener noreferrer';$('status').textContent='Pulsa la portada para abrir Notion ♡'}
+    $('bookLink').addEventListener('click',e=>{if(!destination){e.preventDefault();openSettings()}});
+    function openSettings(){$('destination').value=destination;$('name').value=title;$('theme').value=theme;$('overlay').classList.add('open');$('feedback').textContent='';$('destination').focus()}
+    function closeSettings(){$('overlay').classList.remove('open')}
+    $('settingsBtn').addEventListener('click',openSettings);
+    $('closeBtn').addEventListener('click',closeSettings);
+    $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSettings()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+    $('copyBtn').addEventListener('click',async()=>{
+      const target=validNotion($('destination').value);
+      if(!target){$('feedback').textContent='Pega una URL válida de una página de Notion que comience por https://';return}
+      const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('diario',target);
+      u.searchParams.set('titulo',$('name').value.trim().slice(0,42)||'mis pequeños días');
+      u.searchParams.set('color',$('theme').value);
+      try{await navigator.clipboard.writeText(u.href);$('feedback').textContent='✓ Enlace copiado. Sustituye el URL del widget en Notion por este nuevo enlace.'}
+      catch(e){$('feedback').textContent='Copia manualmente este enlace y pégalo en el bloque incrustado de Notion:\n'+u.href}
+    });
+  </script>
 </body>
 </html>
