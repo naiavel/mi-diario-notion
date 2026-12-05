@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eeef">
+  <title>Mis pequeños días — Portada para Notion</title>
+  <style>
+    :root{--pale:#f9f2f2;--c1:#eac8d0;--c2:#cd92a3;--accent:#92586d;--dark:#785365;--white:#fff9f8;font-family:Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:transparent;color:var(--dark);padding:12px;display:grid;place-items:center}
+    .widget{width:100%;max-width:480px;margin:auto}
+    .outer{position:relative;margin:0 auto;width:min(100%,390px);max-width:390px;filter:drop-shadow(0 14px 14px rgba(106,63,76,.13))}
+    .book{display:block;position:relative;text-decoration:none;isolation:isolate;min-height:465px;overflow:hidden;border-radius:12px 19px 19px 12px;color:var(--white);cursor:pointer;padding:35px 36px;background:linear-gradient(125deg,#a56779 0 7%,var(--c2) 9%,var(--c1) 68%,#f0d7dc 100%);box-shadow:inset -12px 0 17px rgba(255,255,255,.26),inset 10px 0 18px rgba(94,57,79,.14),4px 5px 0 #fdf2ed,8px 8px 0 #e9cdd0,0 11px 16px rgba(123,75,91,.16);transition:transform .23s ease,filter .23s ease}
+    .book:hover{transform:translateY(-4px) rotate(-.45deg);filter:brightness(1.035)}
+    .book:focus-visible,.gear:focus-visible,.action:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .edge{position:absolute;inset:13px;border:1px solid rgba(255,255,255,.76);border-radius:8px 13px 13px 8px;pointer-events:none}
+    .edge:before{content:'';position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.50);border-radius:5px 9px 9px 5px}
+    .spine{position:absolute;inset:0 auto 0 18px;width:7px;background:linear-gradient(to right,#a9677d7a,#fff8,transparent);border-right:1px solid #fff5}
+    .head{margin:26px 0 11px;text-align:center;text-transform:uppercase;letter-spacing:.28em;font:600 10px ui-sans-serif,system-ui,sans-serif}
+    h1{font-size:clamp(38px,10vw,51px);font-weight:400;font-style:italic;line-height:1.04;letter-spacing:-.055em;text-align:center;margin:15px 0 17px;text-shadow:0 2px 6px #ad80994f}
+    .flower{display:grid;place-items:center;height:142px;position:relative}
+    .flower svg{width:142px;height:142px;filter:drop-shadow(1px 5px 2px #a5747d2a)}
+    .quote{text-align:center;font-style:italic;font-size:15px;line-height:1.6;max-width:240px;margin:10px auto 23px}
+    .click{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px auto 0;border:1px solid #fff9;border-radius:100px;padding:12px 16px;max-width:215px;background:#fff2;font:600 12px ui-sans-serif,system-ui,sans-serif;letter-spacing:.05em;backdrop-filter:blur(4px)}
+    .foot{margin:19px 0 5px;text-align:center;font:600 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.21em;opacity:.9}
+    .spark{position:absolute;font-size:17px;color:#fffbf6c4;pointer-events:none}
+    .spark.a{left:58px;top:147px}.spark.b{right:60px;top:190px}.spark.c{left:70px;bottom:115px}
+    .settings{margin:21px auto 0;text-align:center;display:flex;gap:9px;justify-content:center;align-items:center;font:12px ui-sans-serif,system-ui,sans-serif;color:#997989}
+    button{font:inherit;cursor:pointer}
+    .gear{border:1px solid #ecd8dd;background:#fff9fa;border-radius:99px;color:#89616f;padding:7px 12px;font-size:12px}
+    .gear:hover{background:#fff}
+    .instructions{font-size:12px;color:#997989;margin-top:12px;line-height:1.5;text-align:center}
+    .backdrop{position:fixed;inset:0;background:#3120298c;z-index:10;display:none;align-items:center;justify-content:center;padding:15px;font-family:ui-sans-serif,system-ui,sans-serif}
+    .backdrop.open{display:flex}
+    .modal{width:min(100%,500px);background:#fffdfa;border-radius:20px;padding:24px;box-shadow:0 25px 65px #29162150;color:#5e4850}
+    .modal h2{font:italic 28px Georgia,serif;margin:0 0 8px}.modal p,.modal label,.modal small{font-size:13px;line-height:1.55}.modal label{display:block;margin:15px 0 6px;font-weight:650}
+    .modal input,.modal select{width:100%;padding:11px 13px;border-radius:9px;border:1px solid #ddc4cc;background:#fff;color:#5e4850;font:14px ui-sans-serif,system-ui,sans-serif}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.action{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:700;font-size:13px}.action.secondary{background:#f6e5e9;color:#7a5264}
+    .message{margin-top:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+    .hide{display:none!important}
+    @media(max-width:450px){body{padding:5px}.book{min-height:420px;padding:24px 23px}.head{margin-top:21px}h1{font-size:39px}.flower{height:128px}.flower svg{height:124px;width:124px}.quote{font-size:13px;margin:10px auto 20px}.modal{padding:18px}}
+    @media(prefers-reduced-motion:reduce){.book{transition:none}}
+  </style>
+</head>
+<body>
+  <main class="widget" aria-label="Portada del diario personal">
+    <div class="outer">
+      <a class="book" id="bookLink" href="#configurar" aria-label="Abrir mi diario en Notion">
+        <span class="edge"></span><span class="spine"></span>
+        <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span>
+        <div class="head" id="subtitle">a little space for memories</div>
+        <h1 id="diaryTitle">mis pequeños<br>días</h1>
+        <div class="flower" aria-hidden="true">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img"><g fill="#fce9eb" stroke="#eab6c1" stroke-width="2"><ellipse cx="80" cy="42" rx="19" ry="34"/><ellipse cx="80" cy="118" rx="19" ry="34"/><ellipse cx="42" cy="80" rx="34" ry="19"/><ellipse cx="118" cy="80" rx="34" ry="19"/><ellipse cx="53" cy="53" rx="19" ry="28" transform="rotate(-45 53 53)"/><ellipse cx="107" cy="107" rx="19" ry="28" transform="rotate(-45 107 107)"/><ellipse cx="107" cy="53" rx="19" ry="28" transform="rotate(45 107 53)"/><ellipse cx="53" cy="107" rx="19" ry="28" transform="rotate(45 53 107)"/></g><circle cx="80" cy="80" r="24" fill="#ebbe71" stroke="#e6a862" stroke-width="2"/><circle cx="72" cy="77" r="2.4" fill="#876160"/><circle cx="88" cy="77" r="2.4" fill="#876160"/><path d="M73 87q7 8 14 0" fill="none" stroke="#876160" stroke-width="2.3" stroke-linecap="round"/></svg>
+        </div>
+        <p class="quote" id="quote">«Los días normales también merecen ser recordados.»</p>
+        <div class="click">♡ &nbsp; abrir mi diario &nbsp; ↗</div>
+        <div class="foot">my personal journal · ✿</div>
+      </a>
+    </div>
+    <div class="settings"><span id="status">Configura el enlace a tu página de Notion</span><button class="gear" id="settingsBtn" type="button">⚙ Configurar</button></div>
+    <div class="instructions">Tu diario se escribe y se guarda en Notion, no en esta portada.</div>
+  </main>
+  <div class="backdrop" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Tu diario en Notion ♡</h2>
+      <p>Pega el enlace de tu página privada «Mi diario». Esta portada la abrirá al hacer clic, en una nueva pestaña de Notion.</p>
+      <label for="destination">Enlace de la página de Notion</label>
+      <input id="destination" type="url" placeholder="https://www.notion.so/..." autocomplete="off" spellcheck="false">
+      <label for="name">Nombre en la portada</label>
+      <input id="name" type="text" placeholder="mis pequeños días" maxlength="42">
+      <label for="theme">Colores de la portada</label>
+      <select id="theme"><option value="rose">Rosa empolvado 🌷</option><option value="lavender">Lavanda 🪻</option><option value="sage">Verde salvia 🍵</option><option value="blue">Azul cielo ☁️</option><option value="peach">Melocotón 🍑</option></select>
+      <div class="row"><button id="copyBtn" class="action" type="button">Generar y copiar enlace</button><button id="closeBtn" class="action secondary" type="button">Cerrar</button></div>
+      <div class="message" id="feedback" aria-live="polite"></div>
+      <small>Después, sustituye en Notion la URL de tu bloque incrustado por el nuevo enlace generado. No hace falta volver a subir el archivo a GitHub.</small>
+    </div>
+  </div>
+  <script>
+    'use strict';
+    const $=id=>document.getElementById(id);
+    const colors={rose:['#eac8d0','#cd92a3','#92586d'],lavender:['#dcd0ed','#a69aca','#745c9b'],sage:['#d2e4d7','#9ebda8','#557f68'],blue:['#d7e9f4','#9fc6e5','#5f8cae'],peach:['#f5d9c9','#ecb69d','#aa755e']};
+    function validNotion(raw){try{const u=new URL(String(raw).trim());const h=u.hostname.toLowerCase();return u.protocol==='https:'&&(h==='notion.so'||h==='www.notion.so'||h==='notion.com'||h==='www.notion.com'||h==='app.notion.com'||h==='notion.site'||h.endsWith('.notion.site'))?u.href:''}catch(e){return ''}}
+    const qs=new URLSearchParams(location.search);
+    const destination=validNotion(qs.get('diario')||'');
+    const title=(qs.get('titulo')||'mis pequeños días').trim().slice(0,42)||'mis pequeños días';
+    const theme=colors[qs.get('color')]?qs.get('color'):'rose';
+    function applyColors(name){let p=colors[name]||colors.rose;document.documentElement.style.setProperty('--c1',p[0]);document.documentElement.style.setProperty('--c2',p[1]);document.documentElement.style.setProperty('--accent',p[2])}
+    applyColors(theme);
+    $('diaryTitle').textContent=title;
+    if(destination){$('bookLink').href=destination;$('bookLink').target='_blank';$('bookLink').rel='noopener noreferrer';$('status').textContent='Pulsa la portada para abrir Notion ♡'}
+    $('bookLink').addEventListener('click',e=>{if(!destination){e.preventDefault();openSettings()}});
+    function openSettings(){$('destination').value=destination;$('name').value=title;$('theme').value=theme;$('overlay').classList.add('open');$('feedback').textContent='';$('destination').focus()}
+    function closeSettings(){$('overlay').classList.remove('open')}
+    $('settingsBtn').addEventListener('click',openSettings);
+    $('closeBtn').addEventListener('click',closeSettings);
+    $('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeSettings()});
+    addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
+    $('copyBtn').addEventListener('click',async()=>{
+      const target=validNotion($('destination').value);
+      if(!target){$('feedback').textContent='Comprueba que sea un enlace https:// de Notion (por ejemplo app.notion.com, www.notion.so o notion.site).';return}
+      const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('diario',target);
+      u.searchParams.set('titulo',$('name').value.trim().slice(0,42)||'mis pequeños días');
+      u.searchParams.set('color',$('theme').value);
+      try{await navigator.clipboard.writeText(u.href);$('feedback').textContent='✓ Enlace copiado. Sustituye el URL del widget en Notion por este nuevo enlace.'}
+      catch(e){$('feedback').textContent='Copia manualmente este enlace y pégalo en el bloque incrustado de Notion:\n'+u.href}
+    });
+  </script>
+</body>
+</html>
